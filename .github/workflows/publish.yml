@@ -20,7 +20,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: 24
+          node-version: 26
           registry-url: "https://registry.npmjs.org"
           cache: npm
           cache-dependency-path: web-components/package-lock.json
@@ -120,7 +120,7 @@ jobs:
       # NOTE: tag name is semver
       - run: |
           VERSION=$(uv run python convert_to_py_version.py "${GITHUB_EVENT_RELEASE_TAG_NAME}")
-          if echo "$VERSION" | grep -q "[A-Za-z]"; then
+          if grep -q "[A-Za-z]" <<< "$VERSION"; then
             echo "beta/alpha version detected"
             uv run mike deploy "$VERSION" --update-aliases --push
           else

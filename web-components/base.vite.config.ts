@@ -1,7 +1,22 @@
+import path from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 
 import tailwindcss from '@tailwindcss/postcss'
 import vue from '@vitejs/plugin-vue'
+import type { Plugin } from 'vite'
+
+const bokehLibDir = fileURLToPath(
+  new URL('./node_modules/@bokeh/bokehjs/build/js/lib/', import.meta.url),
+)
+const bokehInternalImports = (): Plugin => ({
+  name: 'bokeh-internal-imports',
+  enforce: 'pre',
+  resolveId(source, importer) {
+    if (!importer || !path.resolve(importer).startsWith(bokehLibDir)) return null
+    if (!/^(main|api|models)(\/|$)/.test(source)) return null
+    return path.join(bokehLibDir, source + '.js')
+  },
+})
 
 /** @type {import('vite').UserConfig} */
 export const baseConfig = {
@@ -18,12 +33,27 @@ export const baseConfig = {
       '@iframe-resizer/core': '@iframe-resizer/core/index.esm.js',
     },
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        // BokehJS resolves model types by class `name`, so minification must not mangle them
+        keepNames: true,
+      },
+    },
+  },
+  optimizeDeps: {
+    // Dev-server dependency pre-bundling doesn't run the top-level plugins
+    rolldownOptions: {
+      plugins: [bokehInternalImports()],
+    },
+  },
   css: {
     postcss: {
       plugins: [tailwindcss()],
     },
   },
   plugins: [
+    bokehInternalImports(),
     vue({
       template: {
         compilerOptions: {
