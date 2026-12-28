@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-import sys
 from collections import deque
 from functools import reduce
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar, Self
 
 from pydantic import (
     Field,
@@ -21,11 +20,6 @@ from arakawa.utils import log
 from .base import BlockOrPrimitive, DataBlock, wrap_block
 from .misc_blocks import Empty
 from .mixins import OptionalLabelMixin, OptionalNameMinx
-
-if sys.version_info <= (3, 11):
-    from typing_extensions import Self
-else:
-    from typing import Self
 
 if TYPE_CHECKING:
     from . import Block

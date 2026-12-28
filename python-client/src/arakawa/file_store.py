@@ -5,19 +5,12 @@ import datetime
 import gzip
 import hashlib
 import io
-import sys
 import tempfile
 from pathlib import Path
 from shutil import copyfileobj
-from typing import IO, BinaryIO
+from typing import IO, BinaryIO, Self
 
 import base64io
-
-if sys.version_info <= (3, 11):
-    from typing_extensions import Self
-else:
-    from typing import Self
-
 
 from arakawa.common import guess_type
 

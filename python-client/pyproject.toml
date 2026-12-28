@@ -3,7 +3,7 @@ name = "arakawa"
 dynamic = ["version"]
 description = "Build interactive reports in seconds using Python"
 readme = "README.md"
-requires-python = ">=3.10,<4.0"
+requires-python = ">=3.11,<4.0"
 dependencies = [
   "altair~=6.0",
   "base64io~=1.0",
@@ -20,7 +20,6 @@ dependencies = [
   "pydantic>=2.9.0",                                # same as FastAPI
   "pyhumps~=3.8",
   "semver~=3.0",
-  'typing-extensions~=4.12;python_version<"3.11"',
 ]
 
 [project.optional-dependencies]

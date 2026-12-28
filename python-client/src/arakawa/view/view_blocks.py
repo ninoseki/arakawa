@@ -1,20 +1,13 @@
 from __future__ import annotations
 
-import sys
 from collections.abc import Mapping
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Self
 
 from pydantic import Field, field_validator
 
 from arakawa.blocks import Block, Group, Page
 from arakawa.blocks.base import BlockOrPrimitive
 from arakawa.blocks.layout import ContainerBlock
-
-if sys.version_info <= (3, 11):
-    from typing_extensions import Self
-else:
-    from typing import Self
-
 
 if TYPE_CHECKING:
     from arakawa.processors.types import Formatting

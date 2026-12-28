@@ -1,5 +1,5 @@
 from collections.abc import Mapping
-from enum import Enum
+from enum import StrEnum
 from os import PathLike
 from pathlib import Path
 from typing import Any, NewType
@@ -26,12 +26,6 @@ NumberValue = str | int | float
 PKL_MIMETYPE = MIME("application/vnd.pickle+binary")
 ARROW_MIMETYPE = MIME("application/vnd.apache.arrow+binary")
 ARROW_EXT = ".arrow"
-
-
-class StrEnum(str, Enum):
-    # TODO - replace with StrEnum in py3.11 stdlib
-    def __str__(self):
-        return str(self.value)
 
 
 class SelectType(StrEnum):
