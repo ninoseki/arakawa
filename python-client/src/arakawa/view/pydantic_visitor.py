@@ -1,9 +1,8 @@
 from __future__ import annotations
 
 import dataclasses
-import sys
 from collections import namedtuple
-from typing import TYPE_CHECKING, Any, Protocol, cast
+from typing import TYPE_CHECKING, Any, Protocol, Self, cast
 
 from multimethod import DispatchError, multimethod
 from pydantic import AnyUrl
@@ -20,11 +19,6 @@ from arakawa.view.view_blocks import Blocks
 from arakawa.view.visitors import ViewVisitor
 
 from .view_blocks import ViewBlock
-
-if sys.version_info <= (3, 11):
-    from typing_extensions import Self
-else:
-    from typing import Self
 
 if TYPE_CHECKING:
     from arakawa.file_store import FileEntry, FileStore
