@@ -89,7 +89,7 @@ const onReset = () => {
     sigma.value.refresh()
 
     const camera = sigma.value.getCamera()
-    camera.animatedReset()
+    camera.reset()
   }
 }
 
@@ -129,44 +129,45 @@ const onSearch = () => {
 onMounted(() => {
   if (container.value) {
     sigma.value = new Sigma(graph, container.value, {
-      allowInvalidContainer: true,
-      autoCenter: true,
-      autoRescale: true,
-    })
+      settings: {
+        allowInvalidContainer: true,
+        autoRescale: true,
+        // Sigma v4 defaults to "positions" (sizes in graph units); keep v3's pixel sizes
+        itemSizesReference: 'screen',
+      },
+      nodeReducer: (node, data) => {
+        const res = { ...data }
 
-    sigma.value.setSetting('nodeReducer', (node: string, data: any) => {
-      const res = { ...data }
+        if (state.hoveredNeighbors?.has(node) && state.hoveredNode !== node) {
+          res.label = ''
+          res.color = '#f6f6f6'
+        }
 
-      if (state.hoveredNeighbors?.has(node) && state.hoveredNode !== node) {
-        res.label = ''
-        res.color = '#f6f6f6'
-      }
+        if (state.selectedNode === node) {
+          res.highlighted = true
+        } else if (state.suggestions?.has(node)) {
+          res.label = ''
+          res.color = '#f6f6f6'
+        }
 
-      if (state.selectedNode === node) {
-        res.highlighted = true
-      } else if (state.suggestions?.has(node)) {
-        res.label = ''
-        res.color = '#f6f6f6'
-      }
+        return res
+      },
+      edgeReducer: (edge, data) => {
+        const res = { ...data }
 
-      return res
-    })
+        if (state.hoveredNode && !graph.hasExtremity(edge, state.hoveredNode)) {
+          res.visibility = 'hidden'
+        }
 
-    sigma.value.setSetting('edgeReducer', (edge: string, data: any) => {
-      const res = { ...data }
+        if (
+          state.suggestions &&
+          (!state.suggestions.has(graph.source(edge)) || !state.suggestions.has(graph.target(edge)))
+        ) {
+          res.visibility = 'hidden'
+        }
 
-      if (state.hoveredNode && !graph.hasExtremity(edge, state.hoveredNode)) {
-        res.hidden = true
-      }
-
-      if (
-        state.suggestions &&
-        (!state.suggestions.has(graph.source(edge)) || !state.suggestions.has(graph.target(edge)))
-      ) {
-        res.hidden = true
-      }
-
-      return res
+        return res
+      },
     })
 
     const setHoveredNode = (node?: string) => {
